@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+*.pyc
+.DS_Store
+*.log
+logs/
+tests/
+docs/
+strategy/
+examples/
+GAP_ANALYSIS.md
+README.md

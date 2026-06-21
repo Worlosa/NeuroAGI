@@ -1,0 +1,24 @@
+[project]
+name = "neuroagi-core"
+version = "0.1.0"
+description = "A brain in three primitives: remember, recall, and a bidirectional capability bus."
+requires-python = ">=3.10"
+
+# Core needs NOTHING — the in-memory store + quickstart run on the stdlib alone.
+dependencies = []
+
+[project.optional-dependencies]
+# the HTTP/WebSocket service (full-duplex runtime)
+server = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "websockets>=12"]
+# the Postgres-backed store
+postgres = ["asyncpg>=0.29"]
+# speak MCP both ways: expose the brain as an MCP server AND call kind="mcp" capabilities
+mcp = ["mcp>=1.0"]
+all = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27", "websockets>=12",
+       "asyncpg>=0.29", "mcp>=1.0"]
+
+[project.scripts]
+brain-mcp = "brain.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["brain*", "cortex*"]
